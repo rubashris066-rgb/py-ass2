@@ -1,0 +1,96 @@
+week 2 – Python Data Structures & File Handling
+1. Contact Book Using Dictionary
+Aim: Create a contact book to add, search, update and delete contacts using a dictionary.
+contacts = {}
+while True:  
+print("\n1. Add Contact")   
+print("2. Search Contact") 
+print("3. Update Contact") 
+print("4. Delete Contact") 
+print("5. Display Contacts")
+print("6. Exit")
+choice = int(input("Enter your choice: ")) 
+if choice == 1: 
+name = input("Enter name: ")  
+phone = input("Enter phone number: ")   
+contacts[name] = phone   
+print("Contact added successfully")
+elif choice == 2:  
+name = input("Enter name to search: ")  
+if name in contacts:   
+print("Phone:", contacts[name])  
+else:     
+print("Contact not found") 
+elif choice == 3:    
+name = input("Enter name to update: ") 
+if name in contacts:   
+phone = input("Enter new phone number: ")  
+contacts[name] = phone      
+print("Contact updated") 
+else:   
+print("Contact not found") 
+elif choice == 4:    
+name = input("Enter name to delete: ")  
+if name in contacts:     
+del contacts[name]    
+print("Contact deleted")   
+else:        
+print("Contact not found")
+elif choice == 5:    
+print(contacts) 
+elif choice == 6:  
+break  
+else: 
+print("Invalid choice")
+Sample Output:
+1. Add Contact
+2. Search Contact
+3. Update Contact
+4. Delete Contact
+5. Display Contacts
+6. Exit
+Enter your choice: 1
+Enter name: Arun
+Enter phone number: 9876543210
+Contact added successfully
+2. Word Counter from Text File
+Aim: Count the number of words, lines and characters in a text file.
+with open("sample.txt", "r") as file: 
+data = file.read()
+words = len(data.split())
+lines = len(data.splitlines())
+characters = len(data)
+print("Words:", words)
+print("Lines:", lines)
+print("Characters:", characters)
+sample.txt:
+Python is easy.
+Python is powerful.
+Output:
+Words: 6
+Lines: 2
+Characters: 36
+Note: Character count includes spaces and newline characters.
+3. JSON File Reader
+Aim: Read JSON data from a file and display formatted output.
+Step 1: Create a file named student.json.
+{
+    "name": "Arun",
+    "roll_no": 101,
+    "marks": 90,
+    "department": "AIML"
+}
+Step 2: Python program.
+import jsonwith open("student.json", "r") as file:  
+data = json.load(file)
+print("Student Details")
+print("Name:", data["name"])
+print("Roll Number:", data["roll_no"])
+print("Marks:", data["marks"])
+print("Department:", data["department"])
+Output:
+Student Details
+Name: Arun
+Roll Number: 101
+Marks: 90
+Department: AIML

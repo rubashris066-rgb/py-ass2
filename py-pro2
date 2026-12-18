@@ -1,0 +1,43 @@
+Mini Project – Student Management System
+Aim: Create a student management system using CSV files with Add, Delete, Search and Display operations.
+Program:
+import csv
+import os
+filename = "students.csv"
+def add_student():  
+roll = input("Enter Roll Number: ") 
+name = input("Enter Name: ") 
+marks = input("Enter Marks: ") 
+with open(filename, "a", newline="")as file:   
+writer = csv.writer(file)  
+writer.writerow([roll, name, marks])  
+print("Student Added Successfully")
+def search_student():  
+roll = input("Enter Roll Number: ")  
+if os.path.exists(filename):    
+with open(filename, "r") as file:    
+reader = csv.reader(file)    
+for row in reader:       
+if row and row[0] == roll:    
+print("Student Found:", row)    
+return  
+print("Student Not Found")def delete_student():   
+roll = input("Enter Roll Number to Delete: ")   
+students = []  
+if os.path.exists(filename):      
+with open(filename, "r") as file:
+Sample Output:
+1. Add Student
+2. Search Student
+3. Delete Student
+4. Display Students
+5. Exit
+Enter Choice: 1
+Enter Roll Number: 101
+Enter Name: Arun
+Enter Marks: 90
+Student Added Successfully
+Enter Choice: 4
+['101', 'Arun', '90']
+Enter Choice: 5
+Thank You
